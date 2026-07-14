@@ -1,7 +1,49 @@
 # agent-driven-dev-lab
 
-A personal lab for practicing **Agent-Driven Development** with Claude Code,
-building a task / Kanban manager (Node + TypeScript) end-to-end.
+> **Agent-Driven Development (ADD): build the software and the agents that build it — in the same loop.**
+> This lab takes one real app from idea to shipped product, and along the way grows the reusable
+> agent toolkit that drove it.
+
+The rule that governs everything here:
+
+> ### *"Agents propose, humans decide."*
+> Every stage produces an artifact — brief, PRD, spec, plan, tasks — that a human reviews and
+> approves **before** the next stage begins. No agent merges its own work.
+
+## What came out of it
+
+Two things, built together:
+
+**1. A working app** — a task / Kanban manager (Node + TypeScript + SQLite): an HTTP REST API,
+its own MCP server, and a test suite mapped one-to-one to the PRD's acceptance criteria.
+
+**2. A reusable ADD toolkit** — packaged as a **Claude Code plugin that anyone can install**:
+
+```
+/plugin marketplace add capvasqu/agent-driven-dev-lab
+/plugin install agent-driven-dev@agent-driven-dev-lab
+```
+
+It ships the whole product-to-code chain (`brief → prd → specify → plan → implement → qa`), the
+`/feature` orchestrator, the `/memory` session handoff, three subagents, and the convention skills.
+`npm run validate` enforces byte-parity, so the distributable can never drift from the source.
+
+That is the point of the lab: the process it teaches is the process it ships.
+
+## Stages — all 8 complete
+
+| # | Stage | What it teaches | |
+|---|-------|-----------------|---|
+| 0 | Setup & "Hello, agentic" | Claude Code building blocks: skill, command, memory | ✅ |
+| 1 | Product (Discovery → Define) | "Agents propose, humans decide", context reuse | ✅ |
+| 2 | App skeleton | Spec-driven dev, plan mode, skills → implementation | ✅ |
+| 3 | Tools & MCP | Your own MCP server, tool vs skill, dogfooding | ✅ |
+| 4 | QA & Security | Parallel subagents, review passes | ✅ |
+| 5 | Persistent memory | State across sessions, `/memory` handoff | ✅ |
+| 6 | Orchestration | Coordinator-worker, git worktrees, full chain | ✅ |
+| 7 | Contribution | Plugin/marketplace packaging, `validate`, PR | ✅ |
+
+Each stage below documents what it built and how to verify it yourself.
 
 ## How to use this lab
 
@@ -11,19 +53,6 @@ automatically load:
 - `CLAUDE.md` → project memory/state
 - `.claude/commands/*.md` → slash commands (e.g. `/hello`)
 - `.claude/skills/*/SKILL.md` → skills that activate on their own when relevant
-
-## Stages
-
-| # | Stage | What you learn |
-|---|-------|----------------|
-| 0 | Setup & "Hello, agentic" | Claude Code building blocks: skill, command, memory |
-| 1 | Product (Discovery → Define) | "Agents propose, humans decide", context reuse |
-| 2 | App skeleton | Spec-driven dev, plan mode, skills → implementation |
-| 3 | Tools & MCP | Your own MCP server, tool vs skill, dogfooding |
-| 4 | QA & Security | Parallel subagents, review passes |
-| 5 | Persistent memory | State across sessions, `/memory` handoff |
-| 6 | Orchestration | Coordinator-worker, git worktrees, full chain |
-| 7 | Contribution | Plugin/marketplace packaging, `validate`, PR |
 
 ## Verifying Stage 0
 
